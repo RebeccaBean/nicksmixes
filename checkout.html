@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Premium Checkout | Nick's Mixes</title>
+
+  <meta
+    name="description"
+    content="Choose a professional dance music production package from Nick's Mixes."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+
+    :root {
+      --nm-blue: #004AAD;
+      --nm-cyan: #00C6FF;
+      --nm-orange: #FF940E;
+      --nm-gold: #FEB803;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #080D16;
+      color: #FFFFFF;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    /* =====================================================
+       REUSABLE HEADER
+    ===================================================== */
+
+    #nm-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 99999;
+      padding: 8px 10px;
+
+      background: rgba(5,10,22,.96);
+      border-bottom: 1px solid rgba(0,198,255,.55);
+
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+
+      box-shadow:
+        0 8px 30px rgba(0,0,0,.55),
+        0 0 18px rgba(0,198,255,.18),
+        inset 0 -1px 12px rgba(0,198,255,.10);
+
+      transition:
+        padding .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+    }
+
+    #nm-header.nm-scrolled {
+      padding: 5px 30px;
+      background: rgba(3,7,16,.98);
+
+      box-shadow:
+        0 8px 28px rgba(0,0,0,.65),
+        0 0 22px rgba(0,198,255,.24);
+    }
+
+    #nm-header .nm-inner {
+      max-width: 1500px;
+      min-height: 76px;
+      margin: auto;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    /* HEADER LOGO */
+
+    #nm-header .nm-brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    #nm-header .nm-logo {
+      display: block;
+      width: clamp(190px,25vw,340px);
+      max-height: 82px;
+      object-fit: contain;
+
+      filter:
+        drop-shadow(0 0 7px rgba(0,198,255,.7))
+        drop-shadow(0 0 12px rgba(255,148,14,.3));
+
+      animation: nm-logo-sweep 4s ease-in-out infinite;
+      transition: transform .35s ease;
+    }
+
+    #nm-header .nm-brand:hover .nm-logo {
+      transform: scale(1.025);
+    }
+
+    @keyframes nm-logo-sweep {
+      0%, 100% {
+        opacity: .72;
+        filter:
+          drop-shadow(0 0 3px rgba(0,198,255,.35))
+          drop-shadow(0 0 5px rgba(255,148,14,.15));
+      }
+
+      50% {
+        opacity: 1;
+        filter:
+          drop-shadow(0 0 13px rgba(0,198,255,1))
+          drop-shadow(0 0 20px rgba(255,148,14,.75))
+          drop-shadow(0 0 28px rgba(0,198,255,.5));
+      }
+    }
+
+    /* HEADER NAVIGATION */
+
+    #nm-header .nm-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(10px,1.5vw,25px);
+    }
+
+    #nm-header .nm-nav a {
+      position: relative;
+      display: inline-block;
+      padding: 12px 3px;
+
+      color: #FFFFFF;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(13px,1vw,16px);
+      font-weight: 700;
+
+      text-decoration: none;
+      white-space: nowrap;
+
+      transition:
+        color .3s ease,
+        text-shadow .3s ease;
+    }
+
+    #nm-header .nm-nav a:not(.nm-cta)::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+
+      width: 0;
+      height: 2px;
+
+      background: linear-gradient(
+        90deg,
+        var(--nm-cyan),
+        var(--nm-blue),
+        var(--nm-orange)
+      );
+
+      box-shadow: 0 0 10px #00C6FF;
+
+      transition:
+        width .3s ease,
+        left .3s ease;
+    }
+
+    #nm-header .nm-nav a:not(.nm-cta):hover {
+      color: var(--nm-cyan);
+      text-shadow: 0 0 12px rgba(0,198,255,.8);
+    }
+
+    #nm-header .nm-nav a:not(.nm-cta):hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* HEADER CTA */
+
+    #nm-header .nm-nav .nm-cta {
+      padding: 13px 22px;
+      color: #07111D;
+
+      background: linear-gradient(
+        110deg,
+        var(--nm-cyan),
+        #45D8FF 45%,
+        var(--nm-gold)
+      );
+
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 7px;
+      font-weight: 800;
+
+      box-shadow:
+        0 0 10px rgba(0,198,255,.65),
+        0 0 22px rgba(0,198,255,.3),
+        inset 0 1px 3px rgba(255,255,255,.8);
+
+      transition: all .3s ease;
+    }
+
+    #nm-header .nm-nav .nm-cta:hover {
+      color: #000;
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 0 17px rgba(0,198,255,.95),
+        0 0 30px rgba(255,148,14,.6);
+    }
+
+    /* MOBILE MENU */
+
+    #nm-header .nm-toggle {
+      display: none;
+      width: 48px;
+      height: 46px;
+      padding: 8px;
+
+      border: 1px solid rgba(0,198,255,.7);
+      border-radius: 7px;
+
+      background: rgba(0,198,255,.08);
+      cursor: pointer;
+      flex-shrink: 0;
+
+      box-shadow: 0 0 14px rgba(0,198,255,.2);
+    }
+
+    #nm-header .nm-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      margin: 6px auto;
+
+      border-radius: 5px;
+      background: #00C6FF;
+      box-shadow: 0 0 8px #00C6FF;
+
+      transition: all .3s ease;
+    }
+
+    #nm-header .nm-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    #nm-header .nm-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #nm-header .nm-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    @keyframes nm-menu-in {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================
+       PREMIUM CHECKOUT
+    ===================================================== */
+
+    #nm-checkout {
+      --cyan: #00CFFF;
+      --blue: #087BFF;
+      --orange: #FF9410;
+      --gold: #FFC247;
+      --white: #FFFFFF;
+      --muted: #E0EAF6;
+
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+
+      color: #FFFFFF !important;
+      font-family: "Poppins", Arial, sans-serif !important;
+
+      background:
+        radial-gradient(
+          ellipse at 8% 0%,
+          rgba(0,91,210,.30),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 95% 30%,
+          rgba(0,207,255,.13),
+          transparent 34%
+        ),
+        linear-gradient(
+          145deg,
+          #070D18,
+          #0A1424 55%,
+          #080F1B
+        );
+    }
+
+    #nm-checkout *,
+    #nm-checkout *::before,
+    #nm-checkout *::after {
+      box-sizing: border-box;
+      font-family: "Poppins", Arial, sans-serif !important;
+    }
+
+    #nm-checkout .nm-wrap {
+      width: min(1160px,92%);
+      margin: 0 auto;
+    }
+
+    #nm-checkout .nm-section {
+      padding: 48px 0;
+    }
+
+    #nm-checkout .nm-hero {
+      padding: 66px 0 42px;
+      text-align: center;
+    }
+
+    /* TYPOGRAPHY */
+
+    #nm-checkout h1,
+    #nm-checkout h2,
+    #nm-checkout h3 {
+      color: #FFFFFF !important;
+      margin: 0;
+      font-weight: 800 !important;
+      line-height: 1.17;
+    }
+
+    #nm-checkout h1 {
+      font-size: clamp(38px,5.2vw,64px) !important;
+      letter-spacing: -1.8px;
+    }
+
+    #nm-checkout h2 {
+      font-size: clamp(30px,3.7vw,44px) !important;
+      letter-spacing: -.8px;
+    }
+
+    #nm-checkout h3 {
+      font-size: 23px !important;
+    }
+
+    #nm-checkout p {
+      color: var(--muted) !important;
+      font-size: 17px !important;
+      line-height: 1.75 !important;
+      margin: 12px 0;
+    }
+
+    #nm-checkout .nm-grad {
+      background: linear-gradient(
+        95deg,
+        #00D5FF,
+        #72E8FF 48%,
+        #B8F5FF
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+    }
+
+    #nm-checkout .nm-eyebrow {
+      color: #55DFFF !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    #nm-checkout .nm-hero p {
+      max-width: 790px;
+      margin: 18px auto;
+      font-size: 18px !important;
+    }
+
+    /* PROOF ROW */
+
+    #nm-checkout .nm-proof {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 25px;
+      margin-top: 24px;
+    }
+
+    #nm-checkout .nm-proof span {
+      color: #F0F6FF !important;
+      font-size: 14px !important;
+      font-weight: 600;
+    }
+
+    #nm-checkout .nm-proof span::before {
+      content: "✓";
+      color: var(--gold);
+      font-weight: 900;
+      margin-right: 8px;
+    }
+
+    #nm-checkout .nm-divider {
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,207,255,.55),
+        rgba(255,148,16,.35),
+        transparent
+      );
+    }
+
+    #nm-checkout .nm-center {
+      text-align: center;
+    }
+
+    #nm-checkout .nm-intro {
+      max-width: 800px;
+      margin: 12px auto 30px;
+    }
+
+    /* =====================================================
+       PACKAGE CARDS
+    ===================================================== */
+
+    #nm-checkout .nm-cards {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 25px;
+      align-items: stretch;
+      text-align: left;
+    }
+
+    #nm-checkout .nm-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+
+      padding: clamp(235px,27vw,305px) 29px 27px;
+
+      border: 1px solid rgba(0,207,255,.48);
+      border-radius: 20px;
+
+      background: linear-gradient(
+        145deg,
+        #14263C,
+        #091321 75%
+      );
+
+      box-shadow: 0 18px 48px rgba(0,0,0,.36);
+
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+
+      transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+
+      animation: nmCardGlow 5s ease-in-out infinite alternate;
+    }
+
+    /* PACKAGE IMAGES */
+
+    #nm-checkout .nm-card-image {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 350px;
+      overflow: hidden;
+      margin: 0;
+      border-radius: 19px 19px 0 0;
+      background: #0B1728;
+
+      transition:
+        transform 1.2s ease,
+        filter 1.2s ease;
+    }
+
+    #nm-checkout .nm-card-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      transition: transform 1.1s ease;
+    }
+
+    #nm-checkout .nm-card-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        to bottom,
+        rgba(4,12,24,.04) 0%,
+        rgba(4,12,24,.08) 38%,
+        rgba(8,17,30,.62) 70%,
+        #101D30 100%
+      );
+
+      pointer-events: none;
+    }
+
+    #nm-checkout .nm-card > *:not(.nm-card-image) {
+      position: relative;
+      z-index: 1;
+    }
+
+    #nm-checkout .nm-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,217,255,.65);
+
+      box-shadow:
+        0 20px 55px rgba(0,0,0,.4),
+        0 0 30px rgba(0,217,255,.2);
+    }
+
+    #nm-checkout .nm-card:hover .nm-card-image img {
+      transform: scale(1.045);
+    }
+
+    #nm-checkout .nm-card:hover .nm-card-image {
+      transform: scale(1.045);
+      filter: brightness(1.12);
+    }
+
+    /* FEATURED CARD */
+
+    #nm-checkout .nm-featured {
+      border-color: rgba(255,165,38,.72);
+
+      background: linear-gradient(
+        145deg,
+        #30271F,
+        #101B2B 76%
+      );
+
+      animation: nmGoldGlow 5s ease-in-out infinite alternate;
+    }
+
+    #nm-checkout .nm-featured:hover {
+      border-color: var(--gold);
+      box-shadow: 0 25px 65px rgba(255,148,16,.20);
+    }
+
+    #nm-checkout .nm-featured .nm-card-image::after {
+      background: linear-gradient(
+        to bottom,
+        rgba(9,10,16,.02) 0%,
+        rgba(12,14,21,.08) 38%,
+        rgba(15,20,29,.68) 70%,
+        #171C25 100%
+      );
+    }
+
+    /* PACKAGE LABELS */
+
+    #nm-checkout .nm-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 8px 13px;
+      border-radius: 6px;
+
+      background: rgba(0,207,255,.15);
+      border: 1px solid rgba(0,207,255,.48);
+
+      color: #80EAFF !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1.3px;
+
+      margin-bottom: 15px;
+
+      box-shadow: 0 0 18px rgba(0,207,255,.12);
+    }
+
+    #nm-checkout .nm-featured .nm-tag {
+      color: #FFD080 !important;
+      background: rgba(255,148,16,.15);
+      border-color: rgba(255,148,16,.55);
+    }
+
+    #nm-checkout .nm-card-title {
+      font-size: clamp(25px,2.5vw,32px) !important;
+      margin-bottom: 2px !important;
+    }
+
+    /* PRICING */
+
+    #nm-checkout .nm-price {
+      font-size: clamp(42px,4vw,50px) !important;
+      font-weight: 900 !important;
+      letter-spacing: -1.5px;
+      margin: 9px 0 0;
+
+      color: #FFFFFF !important;
+      text-shadow: 0 2px 20px rgba(0,207,255,.20);
+    }
+
+    #nm-checkout .nm-featured .nm-price {
+      text-shadow: 0 2px 20px rgba(255,148,16,.22);
+    }
+
+    #nm-checkout .nm-price small {
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0;
+      color: #E4EDF8 !important;
+    }
+
+    #nm-checkout .nm-subprice {
+      font-size: 14px !important;
+      color: #D9E6F5 !important;
+      margin: 3px 0 0;
+      line-height: 1.6;
+    }
+
+    #nm-checkout .nm-rule {
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        rgba(0,207,255,.6),
+        rgba(255,255,255,.12)
+      );
+
+      margin: 19px 0;
+    }
+
+    #nm-checkout .nm-featured .nm-rule {
+      background: linear-gradient(
+        90deg,
+        rgba(255,148,16,.65),
+        rgba(255,255,255,.12)
+      );
+    }
+
+    #nm-checkout .nm-included-label {
+      color: #FFFFFF !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* PACKAGE LIST */
+
+    #nm-checkout ul.nm-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+    }
+
+    #nm-checkout ul.nm-list li {
+      position: relative;
+      padding-left: 28px;
+      margin: 12px 0;
+
+      color: #F0F5FC !important;
+      font-size: 16px !important;
+      line-height: 1.65 !important;
+    }
+
+    #nm-checkout ul.nm-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+
+      color: #38DFFF;
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    #nm-checkout .nm-featured ul.nm-list li::before {
+      color: var(--gold);
+    }
+
+    /* CHECKOUT BUTTONS */
+
+    #nm-checkout .nm-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+
+      width: 100%;
+      min-height: 58px;
+      padding: 15px 19px;
+
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none !important;
+
+      font-size: 15px !important;
+      font-weight: 900 !important;
+      letter-spacing: .2px;
+
+      color: #03111D !important;
+
+      background: linear-gradient(
+        110deg,
+        #00CFFF,
+        #48DFFF 55%,
+        #8DEBFF
+      );
+
+      border: 1px solid rgba(255,255,255,.30);
+
+      box-shadow:
+        0 7px 22px rgba(0,174,255,.26),
+        inset 0 1px 0 rgba(255,255,255,.55);
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        filter .3s ease;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    #nm-checkout .nm-cta::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -80%;
+
+      width: 45%;
+      height: 200%;
+
+      transform: rotate(25deg);
+      background: rgba(255,255,255,.35);
+
+      transition: left .65s ease;
+    }
+
+    #nm-checkout .nm-cta:hover::before {
+      left: 140%;
+    }
+
+    #nm-checkout .nm-cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 13px 32px rgba(0,198,255,.38);
+      filter: brightness(1.08);
+    }
+
+    #nm-checkout .nm-featured .nm-cta {
+      color: #251403 !important;
+
+      background: linear-gradient(
+        110deg,
+        #FF8B0A,
+        #FFB52F 55%,
+        #FFDA70
+      );
+
+      box-shadow: 0 7px 22px rgba(255,148,16,.26);
+    }
+
+    #nm-checkout .nm-featured .nm-cta:hover {
+      box-shadow: 0 13px 32px rgba(255,148,16,.38);
+    }
+
+    /* BUTTON SHINE */
+
+    #nm-checkout .nm-card a,
+    #nm-checkout .nm-card button,
+    #nm-checkout .nm-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #nm-checkout .nm-card a::after,
+    #nm-checkout .nm-card button::after,
+    #nm-checkout .nm-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -100%;
+
+      width: 55%;
+      height: 200%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+      );
+
+      transform: rotate(20deg);
+      transition: left .7s ease;
+      pointer-events: none;
+    }
+
+    #nm-checkout .nm-card a:hover::after,
+    #nm-checkout .nm-card button:hover::after,
+    #nm-checkout .nm-btn:hover::after {
+      left: 150%;
+    }
+
+    #nm-checkout .nm-small {
+      font-size: 13px !important;
+      line-height: 1.65 !important;
+      margin: 12px 0 0 !important;
+      color: #D7E3F0 !important;
+    }
+
+    /* =====================================================
+       SCOPE
+    ===================================================== */
+
+    #nm-checkout .nm-scope {
+      margin-top: 22px;
+      padding: 19px 22px;
+
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.16);
+
+      background: linear-gradient(
+        100deg,
+        rgba(0,111,210,.16),
+        rgba(255,255,255,.035)
+      );
+
+      text-align: left;
+    }
+
+    #nm-checkout .nm-scope strong {
+      font-size: 17px !important;
+      color: #FFFFFF !important;
+    }
+
+    #nm-checkout .nm-scope p {
+      font-size: 16px !important;
+      margin: 6px 0 0;
+    }
+
+    /* =====================================================
+       PROCESS
+    ===================================================== */
+
+    #nm-checkout .nm-process {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    #nm-checkout .nm-step {
+      padding: 22px;
+
+      border: 1px solid rgba(0,207,255,.25);
+      border-radius: 13px;
+
+      background: linear-gradient(
+        145deg,
+        rgba(18,36,57,.96),
+        rgba(10,19,33,.96)
+      );
+
+      box-shadow: 0 10px 25px rgba(0,0,0,.18);
+
+      transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+    }
+
+    #nm-checkout .nm-step:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan);
+      box-shadow: 0 16px 32px rgba(0,145,255,.16);
+    }
+
+    #nm-checkout .nm-step-num {
+      color: var(--gold) !important;
+      font-size: 13px !important;
+      font-weight: 900 !important;
+      letter-spacing: 1.6px;
+      margin-bottom: 10px;
+    }
+
+    #nm-checkout .nm-step h3 {
+      font-size: 20px !important;
+    }
+
+    #nm-checkout .nm-step p {
+      font-size: 15px !important;
+      margin: 9px 0 0;
+    }
+
+    /* =====================================================
+       QUESTIONS
+    ===================================================== */
+
+    #nm-checkout .nm-questions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid rgba(0,207,255,.35);
+
+      background: linear-gradient(
+        105deg,
+        rgba(0,78,170,.30),
+        rgba(12,31,51,.92)
+      );
+
+      box-shadow: 0 13px 32px rgba(0,0,0,.22);
+    }
+
+    #nm-checkout .nm-questions p {
+      max-width: 680px;
+      margin: 9px 0 0;
+    }
+
+    #nm-checkout .nm-questions .nm-cta {
+      width: auto;
+      min-width: 200px;
+      flex-shrink: 0;
+    }
+
+    #nm-checkout .nm-outline {
+      color: #FFFFFF !important;
+
+      background: linear-gradient(
+        110deg,
+        #D86A00,
+        #FF9E22 65%,
+        #FFC04B
+      );
+
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 7px 20px rgba(255,148,16,.22);
+    }
+
+    /* =====================================================
+       FAQ
+    ===================================================== */
+
+    #nm-checkout .nm-faq {
+      max-width: 900px;
+      margin: 25px auto 0;
+
+      display: grid;
+      gap: 12px;
+      text-align: left;
+    }
+
+    #nm-checkout .nm-faq-item {
+      padding: 19px 21px;
+      border-radius: 11px;
+
+      background: linear-gradient(
+        110deg,
+        rgba(18,35,55,.96),
+        rgba(11,22,37,.97)
+      );
+
+      border: 1px solid rgba(255,255,255,.13);
+
+      transition:
+        border-color .3s ease,
+        transform .3s ease,
+        background .3s ease;
+    }
+
+    #nm-checkout .nm-faq-item:hover {
+      border-color: rgba(0,207,255,.55);
+      transform: translateX(5px);
+
+      background: linear-gradient(
+        110deg,
+        rgba(20,44,70,.98),
+        rgba(11,22,37,.98)
+      );
+    }
+
+    #nm-checkout .nm-faq-item h3 {
+      font-size: 18px !important;
+    }
+
+    #nm-checkout .nm-faq-item p {
+      font-size: 16px !important;
+      margin: 8px 0 0;
+    }
+
+    /* =====================================================
+       FINAL CTA
+    ===================================================== */
+
+    #nm-checkout .nm-bottom {
+      text-align: center;
+      padding: 45px 0 58px;
+    }
+
+    #nm-checkout .nm-bottom p {
+      max-width: 720px;
+      margin: 13px auto 20px;
+    }
+
+    #nm-checkout .nm-bottom .nm-cta {
+      max-width: 290px;
+      margin: auto;
+    }
+
+    /* =====================================================
+       ANIMATIONS
+    ===================================================== */
+
+    @keyframes nmCardGlow {
+      from {
+        box-shadow:
+          0 18px 48px rgba(0,0,0,.34),
+          0 0 8px rgba(0,207,255,.05);
+      }
+
+      to {
+        box-shadow:
+          0 20px 52px rgba(0,0,0,.38),
+          0 0 22px rgba(0,207,255,.16);
+      }
+    }
+
+    @keyframes nmGoldGlow {
+      from {
+        box-shadow:
+          0 18px 48px rgba(0,0,0,.34),
+          0 0 8px rgba(255,148,16,.06);
+      }
+
+      to {
+        box-shadow:
+          0 20px 52px rgba(0,0,0,.38),
+          0 0 22px rgba(255,148,16,.18);
+      }
+    }
+
+    @keyframes nmFloat {
+      0%,100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    #nm-checkout .nm-proof span {
+      animation: nmFloat 4s ease-in-out infinite;
+    }
+
+    #nm-checkout .nm-proof span:nth-child(2) {
+      animation-delay: .4s;
+    }
+
+    #nm-checkout .nm-proof span:nth-child(3) {
+      animation-delay: .8s;
+    }
+
+    #nm-checkout [data-aos] {
+      will-change: transform, opacity;
+    }
+
+    /* INDEPENDENT SCROLL REVEALS */
+
+    #nm-checkout.nm-motion-ready .nm-reveal {
+      opacity: 0;
+      transform: translateY(42px) scale(.985);
+
+      transition:
+        opacity .85s ease,
+        transform .85s cubic-bezier(.2,.75,.25,1);
+
+      will-change: opacity, transform;
+    }
+
+    #nm-checkout.nm-motion-ready .nm-reveal.nm-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    #nm-checkout .nm-card.nm-visible {
+      animation:
+        nm-card-arrive .9s cubic-bezier(.2,.75,.25,1) both;
+
+      box-shadow:
+        0 0 0 1px rgba(0,217,255,.18),
+        0 15px 45px rgba(0,0,0,.3),
+        0 0 28px rgba(0,217,255,.09);
+    }
+
+    @keyframes nm-card-arrive {
+      0% {
+        opacity: .3;
+        transform: translateY(35px) scale(.97);
+      }
+
+      70% {
+        transform: translateY(-4px) scale(1.005);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes nm-pulse {
+      0%,100% {
+        opacity: .65;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    #nm-checkout .nm-popular-label {
+      animation: nm-pulse 2.8s ease-in-out infinite;
+    }
+
+    /* =====================================================
+       REUSABLE FOOTER
+    ===================================================== */
+
+    #rb-site-footer {
+      width: 100%;
+      background: #0A192B;
+      color: #FFFFFF;
+      font-family: inherit;
+    }
+
+    #rb-site-footer .rb-footer-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px 25px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #rb-site-footer .rb-footer-logo {
+      display: block;
+      line-height: 0;
+
+      animation: rb-footer-logo-glow 4s ease-in-out infinite;
+      transition: transform .3s ease;
+    }
+
+    #rb-site-footer .rb-footer-logo:hover {
+      transform: scale(1.04);
+    }
+
+    #rb-site-footer .rb-footer-logo img {
+      display: block;
+      width: 190px;
+      max-width: 65vw;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @keyframes rb-footer-logo-glow {
+      0%,100% {
+        filter:
+          drop-shadow(0 0 5px rgba(0,198,255,.25))
+          drop-shadow(0 0 10px rgba(0,74,173,.2));
+      }
+
+      50% {
+        filter:
+          drop-shadow(0 0 10px rgba(0,198,255,.65))
+          drop-shadow(0 0 20px rgba(0,74,173,.45))
+          drop-shadow(0 0 25px rgba(255,148,14,.18));
+      }
+    }
+
+    #rb-site-footer .rb-footer-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    #rb-site-footer .rb-footer-nav a {
+      color: #D6E2F0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .3px;
+      transition: color .25s ease;
+    }
+
+    #rb-site-footer .rb-footer-nav a:hover {
+      color: #00C6FF;
+    }
+
+    #rb-site-footer .rb-footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    #rb-site-footer .rb-footer-copyright {
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    #rb-site-footer .rb-footer-built {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+    }
+
+    #rb-site-footer .rb-footer-built a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      color: #D6E2F0;
+      text-decoration: none;
+      transition: opacity .25s ease;
+    }
+
+    #rb-site-footer .rb-footer-built a:hover {
+      opacity: .8;
+    }
+
+    #rb-site-footer .rb-footer-built img {
+      display: block;
+      width: 115px;
+      max-height: 36px;
+      object-fit: contain;
+    }
+
+    #rb-site-footer .rb-footer-built-name {
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 1050px) {
+
+      #nm-header {
+        padding: 8px 20px;
+      }
+
+      #nm-header .nm-inner {
+        min-height: 64px;
+      }
+
+      #nm-header .nm-toggle {
+        display: block;
+      }
+
+      #nm-header .nm-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        padding: 15px 22px 22px;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+
+        background: rgba(3,7,16,.98);
+
+        border-top: 1px solid rgba(0,198,255,.4);
+        border-bottom: 1px solid rgba(255,148,14,.5);
+
+        box-shadow:
+          0 12px 25px rgba(0,0,0,.65),
+          0 0 22px rgba(0,198,255,.15);
+      }
+
+      #nm-header .nm-nav.nm-open {
+        display: flex;
+        animation: nm-menu-in .25s ease both;
+      }
+
+      #nm-header .nm-nav a {
+        display: block;
+        width: 100%;
+        padding: 13px 12px;
+        font-size: 16px;
+
+        border-bottom: 1px solid rgba(255,255,255,.09);
+      }
+
+      #nm-header .nm-nav a:last-child {
+        margin-top: 10px;
+        text-align: center;
+        border-bottom: none;
+      }
+
+      #nm-header .nm-nav .nm-cta {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 850px) {
+
+      #nm-checkout .nm-cards {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        margin: auto;
+      }
+
+      #nm-checkout .nm-card {
+        padding-top: clamp(230px,48vw,300px);
+      }
+
+      #nm-checkout .nm-card-image {
+        height: 340px;
+      }
+    }
+
+    @media (max-width: 760px) {
+
+      #nm-checkout .nm-section {
+        padding: 35px 0;
+      }
+
+      #nm-checkout .nm-hero {
+        padding: 46px 0 32px;
+      }
+
+      #nm-checkout h1 {
+        font-size: clamp(34px,9vw,48px) !important;
+      }
+
+      #nm-checkout h2 {
+        font-size: 30px !important;
+      }
+
+      #nm-checkout .nm-hero p {
+        font-size: 16px !important;
+      }
+
+      #nm-checkout .nm-proof {
+        gap: 9px 14px;
+      }
+
+      #nm-checkout .nm-proof span {
+        font-size: 13px !important;
+      }
+
+      #nm-checkout .nm-process {
+        grid-template-columns: 1fr;
+      }
+
+      #nm-checkout .nm-card {
+        padding: 235px 21px 23px;
+      }
+
+      #nm-checkout .nm-card-image {
+        height: 270px;
+      }
+
+      #nm-checkout .nm-price {
+        font-size: 43px !important;
+      }
+
+      #nm-checkout ul.nm-list li {
+        font-size: 15px !important;
+      }
+
+      #nm-checkout .nm-questions {
+        flex-direction: column;
+        text-align: center;
+        padding: 23px 19px;
+      }
+
+      #nm-checkout .nm-questions .nm-cta {
+        width: 100%;
+      }
+
+      #nm-checkout .nm-step {
+        padding: 19px;
+      }
+
+      #nm-checkout .nm-faq-item {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      #rb-site-footer .rb-footer-main {
+        padding: 25px 15px 20px;
+        gap: 17px;
+      }
+
+      #rb-site-footer .rb-footer-logo img {
+        width: 165px;
+      }
+
+      #rb-site-footer .rb-footer-nav {
+        gap: 13px 22px;
+      }
+
+      #rb-site-footer .rb-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        padding: 13px 15px;
+        gap: 10px;
+      }
+
+      #rb-site-footer .rb-footer-built {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      #nm-header {
+        padding: 8px 13px;
+      }
+
+      #nm-header.nm-scrolled {
+        padding: 6px 13px;
+      }
+
+      #nm-header .nm-inner {
+        min-height: 54px;
+        gap: 10px;
+      }
+
+      #nm-header .nm-logo {
+        width: clamp(155px,58vw,220px);
+        max-height: 58px;
+      }
+
+      #nm-header .nm-toggle {
+        width: 43px;
+        height: 42px;
+      }
+    }
+
+    @media (max-width: 420px) {
+
+      #nm-checkout .nm-card {
+        padding: 215px 17px 20px;
+      }
+
+      #nm-checkout .nm-card-image {
+        height: 250px;
+      }
+
+      #nm-checkout .nm-card-title {
+        font-size: 25px !important;
+      }
+
+      #nm-checkout ul.nm-list li {
+        font-size: 14px !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #nm-checkout *,
+      #nm-checkout *::before,
+      #nm-checkout *::after,
+      #nm-header *,
+      #nm-header *::before,
+      #nm-header *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      #nm-checkout.nm-motion-ready .nm-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      #rb-site-footer .rb-footer-logo {
+        animation: none;
+      }
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header id="nm-header">
+
+  <div class="nm-inner">
+
+    <a
+      class="nm-brand"
+      href="index.html"
+      aria-label="Nick's Mixes Home"
+    >
+      <img
+        class="nm-logo"
+        src="https://assets.cdn.filesafe.space/RHNvDZfyYFL1tmkwkKnq/media/6ae56127ce53a65ab2b8ef1e.png"
+        alt="Nick's Mixes professional dance music production logo"
+        width="340"
+        height="90"
+        fetchpriority="high"
+      >
+    </a>
+
+    <button
+      class="nm-toggle"
+      id="nm-menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="nm-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="nm-nav"
+      id="nm-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="about.html">About Nick</a>
+      <a href="contact.html" class="nm-cta">Let's Talk Music</a>
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<div id="nm-checkout">
+
+  <!-- =====================================================
+       HERO
+  ===================================================== -->
+
+  <section class="nm-hero">
+
+    <div class="nm-wrap">
+
+      <div class="nm-eyebrow" data-aos="fade-down">
+        Nick's Mixes · Production Packages
+      </div>
+
+      <h1 data-aos="fade-up" data-aos-delay="80">
+        Choose Your Music Support.<br>
+        <span class="nm-grad">
+          Let's Get Your Project Moving.
+        </span>
+      </h1>
+
+      <p data-aos="fade-up" data-aos-delay="150">
+        Select the production package that fits your studio's needs.
+        Each option has a defined baseline scope, with additional
+        production available when your project calls for more.
+      </p>
+
+      <div class="nm-proof" data-aos="fade-up" data-aos-delay="220">
+        <span>Personal Production by Nick</span>
+        <span>Clear Included Scope</span>
+        <span>Custom Add-ons Available</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <div class="nm-divider"></div>
+
+
+  <!-- =====================================================
+       PACKAGE CHOICE
+  ===================================================== -->
+
+  <section class="nm-section">
+
+    <div class="nm-wrap nm-center">
+
+      <div class="nm-eyebrow" data-aos="fade-down">
+        Select Your Package
+      </div>
+
+      <h2 data-aos="fade-up">
+        Start with the
+        <span class="nm-grad">Baseline</span>
+      </h2>
+
+      <p class="nm-intro" data-aos="fade-up" data-aos-delay="80">
+        Choose your package below. The listed price covers the services shown.
+        If your project needs additional routines, complexity, or production
+        beyond the included scope, Nick will confirm the added cost with you
+        before that work begins.
+      </p>
+
+
+      <div class="nm-cards">
+
+        <!-- RECITAL PACKAGE -->
+
+        <article
+          class="nm-card"
+          data-aos="fade-right"
+          data-aos-delay="100"
+        >
+
+          <div class="nm-card-image">
+            <img
+              src="https://files.leadconnectorhq.com/file/6af5edb74a2360a4d7b96c62/golden-spotlight-ballet-ensemble.png"
+              alt="Dance recital performance on stage"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="nm-tag">
+            ONE-TIME PRODUCTION
+          </div>
+
+          <h3 class="nm-card-title">
+            Recital Production
+          </h3>
+
+          <div class="nm-price">
+            $995
+            <small>baseline · one-time</small>
+          </div>
+
+          <div class="nm-subprice">
+            For a studio's annual recital production
+          </div>
+
+          <div class="nm-rule"></div>
+
+          <div class="nm-included-label">
+            Included in the baseline
+          </div>
+
+          <ul class="nm-list">
+            <li>Planning consultation for recital music needs</li>
+            <li>Music editing and preparation for up to 11 standard routines</li>
+            <li>Custom transitions, medleys, and music combinations</li>
+            <li>Sound balancing and performance-ready mastering</li>
+            <li>Custom-written recital welcome script</li>
+            <li>Opening narration recorded in Nick's own voice with background music</li>
+            <li>Polished transition into the first performance</li>
+            <li>Two rounds of consolidated revisions</li>
+          </ul>
+
+          <a
+            class="nm-cta"
+            href="RECITAL_CHECKOUT_URL"
+          >
+            Continue to Recital Checkout
+            <span>→</span>
+          </a>
+
+          <p class="nm-small">
+            Additional routines, complex productions, and rush requests
+            may be quoted separately. Any added charges are confirmed
+            before work outside the baseline scope begins.
+          </p>
+
+        </article>
+
+
+        <!-- PARTNERSHIP PACKAGE -->
+
+        <article
+          class="nm-card nm-featured"
+          data-aos="fade-left"
+          data-aos-delay="180"
+        >
+
+          <div class="nm-card-image">
+            <img
+              src="https://files.leadconnectorhq.com/file/6af5edaf8af1a750f426826f/cinematic-ballet-rehearsal-in-blue.png"
+              alt="Dancers rehearsing in a dance studio"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="nm-tag">
+            ANNUAL STUDIO PARTNERSHIP
+          </div>
+
+          <h3 class="nm-card-title">
+            Studio Music Partner
+          </h3>
+
+          <div class="nm-price">
+            $399
+            <small>/ month</small>
+          </div>
+
+          <div class="nm-subprice">
+            12-month agreement · defined monthly allowance
+          </div>
+
+          <div class="nm-rule"></div>
+
+          <div class="nm-included-label">
+            Included in the baseline
+          </div>
+
+          <ul class="nm-list">
+            <li>Ongoing music-production support</li>
+            <li>Up to 5 standard routine edits per month</li>
+            <li>Custom multi-song mixes within the agreed allowance</li>
+            <li>Competition and specialty-show music preparation</li>
+            <li>Timing adjustments, transitions, and sound balancing</li>
+            <li>Priority scheduling within the agreed production allowance</li>
+            <li>Two rounds of revisions per project</li>
+            <li>One Signature Recital Opening annually</li>
+          </ul>
+
+          <a
+            class="nm-cta"
+            href="STUDIO_PARTNER_CHECKOUT_URL"
+          >
+            Continue to Partnership Checkout
+            <span>→</span>
+          </a>
+
+          <p class="nm-small">
+            12-month commitment billed monthly. Complex mixes,
+            additional edits, and work beyond the defined monthly
+            allowance may be quoted separately and require approval
+            before production.
+          </p>
+
+        </article>
+
+      </div>
+
+
+      <!-- SCOPE -->
+
+      <div class="nm-scope" data-aos="fade-up">
+
+        <strong>
+          Need more than the baseline includes?
+        </strong>
+
+        <p>
+          No problem. The baseline packages establish the included
+          production scope. If you need extra routines, unusually
+          complex mixes, rush work, or other additional services,
+          Nick will outline the added cost and receive your approval
+          before proceeding.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <div class="nm-divider"></div>
+
+
+  <!-- =====================================================
+       PROCESS
+  ===================================================== -->
+
+  <section class="nm-section">
+
+    <div class="nm-wrap nm-center">
+
+      <div class="nm-eyebrow" data-aos="fade-down">
+        After You Select a Package
+      </div>
+
+      <h2 data-aos="fade-up">
+        A Clear Path from
+        <span class="nm-grad">Checkout to Production</span>
+      </h2>
+
+      <p class="nm-intro" data-aos="fade-up" data-aos-delay="70">
+        Your payment establishes your selected baseline package.
+        Project details and production scheduling are then
+        coordinated directly with Nick.
+      </p>
+
+
+      <div class="nm-process">
+
+        <article
+          class="nm-step"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+
+          <div class="nm-step-num">
+            01 · SELECT
+          </div>
+
+          <h3>Choose Your Package</h3>
+
+          <p>
+            Continue to the secure checkout for your selected
+            baseline service.
+          </p>
+
+        </article>
+
+
+        <article
+          class="nm-step"
+          data-aos="fade-up"
+          data-aos-delay="160"
+        >
+
+          <div class="nm-step-num">
+            02 · PROVIDE DETAILS
+          </div>
+
+          <h3>Share Your Requirements</h3>
+
+          <p>
+            Complete the project intake details so Nick can
+            understand your music and timeline.
+          </p>
+
+        </article>
+
+
+        <article
+          class="nm-step"
+          data-aos="fade-up"
+          data-aos-delay="240"
+        >
+
+          <div class="nm-step-num">
+            03 · CONFIRM
+          </div>
+
+          <h3>Finalize the Scope</h3>
+
+          <p>
+            Any additions beyond the included scope are
+            discussed and approved before extra work begins.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       BOOK A CALL
+  ===================================================== -->
+
+  <section class="nm-section">
+
+    <div class="nm-wrap">
+
+      <div class="nm-questions" data-aos="zoom-in">
+
+        <div>
+
+          <div class="nm-eyebrow">
+            Want to Talk First?
+          </div>
+
+          <h2>
+            Not Sure Which Package
+            <span class="nm-grad">Fits?</span>
+          </h2>
+
+          <p>
+            If you'd like to discuss your studio's needs
+            before selecting a package, schedule a
+            conversation with Nick.
+          </p>
+
+        </div>
+
+        <a
+          class="nm-cta nm-outline"
+          href="https://api.leadconnectorhq.com/widget/booking/xotucTCtjrammOkdR1b1"
+          target="_blank"
+          rel="noopener"
+        >
+          Book a Call
+          <span>↗</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FAQ
+  ===================================================== -->
+
+  <section class="nm-section">
+
+    <div class="nm-wrap nm-center">
+
+      <div class="nm-eyebrow" data-aos="fade-down">
+        A Few Helpful Details
+      </div>
+
+      <h2 data-aos="fade-up">
+        Before You
+        <span class="nm-grad">Get Started</span>
+      </h2>
+
+
+      <div class="nm-faq">
+
+        <div
+          class="nm-faq-item"
+          data-aos="fade-up"
+          data-aos-delay="50"
+        >
+
+          <h3>What does the baseline price cover?</h3>
+
+          <p>
+            The baseline price covers the services and limits
+            listed in the package. Work outside those limits
+            is not included automatically.
+          </p>
+
+        </div>
+
+
+        <div
+          class="nm-faq-item"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+
+          <h3>What if my project needs additional editing?</h3>
+
+          <p>
+            Nick will review the additional requirements,
+            provide the price for the expanded scope,
+            and obtain your approval before proceeding.
+          </p>
+
+        </div>
+
+
+        <div
+          class="nm-faq-item"
+          data-aos="fade-up"
+          data-aos-delay="150"
+        >
+
+          <h3>Can I discuss my project before checkout?</h3>
+
+          <p>
+            Yes. Use the Book a Call option above if you
+            would prefer to discuss your project and
+            package fit before purchasing.
+          </p>
+
+        </div>
+
+
+        <div
+          class="nm-faq-item"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+
+          <h3>How does the Studio Music Partner agreement work?</h3>
+
+          <p>
+            The partnership is a 12-month agreement billed
+            monthly at the baseline rate. The included
+            monthly production allowance is defined by
+            the package; work beyond it may be quoted separately.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FINAL CTA
+  ===================================================== -->
+
+  <section class="nm-bottom">
+
+    <div class="nm-wrap" data-aos="fade-up">
+
+      <div class="nm-eyebrow">
+        Your Studio. Your Sound.
+      </div>
+
+      <h2>
+        Ready to Bring Your
+        <span class="nm-grad">Music to Life?</span>
+      </h2>
+
+      <p>
+        Choose the production support that fits your needs
+        and take the next step with Nick's Mixes.
+      </p>
+
+      <a class="nm-cta" href="#nm-checkout">
+        Explore the Packages
+        <span>↑</span>
+      </a>
+
+    </div>
+
+  </section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     REUSABLE FOOTER
+===================================================== -->
+
+<footer id="rb-site-footer">
+
+  <div class="rb-footer-main">
+
+    <a
+      href="index.html"
+      class="rb-footer-logo"
+      aria-label="Nick's Mixes Home"
+    >
+
+      <img
+        src="https://assets.cdn.filesafe.space/RHNvDZfyYFL1tmkwkKnq/media/6ae56127ce53a65ab2b8ef1e.png"
+        alt="Nick's Mixes"
+      >
+
+    </a>
+
+    <nav
+      class="rb-footer-nav"
+      aria-label="Footer navigation"
+    >
+
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="packages.html">Packages</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+
+    </nav>
+
+  </div>
+
+
+  <div class="rb-footer-bottom">
+
+    <div class="rb-footer-copyright">
+      © <span class="rb-footer-year"></span>
+      Nick's Mixes. All rights reserved.
+    </div>
+
+    <div class="rb-footer-built">
+
+      <span>Website built by</span>
+
+      <a
+        href="https://beansdreams.org/"
+        target="_blank"
+        rel="noopener"
+        aria-label="Rebecca Bean Consulting"
+      >
+
+        <span class="rb-footer-built-name">
+          Rebecca Bean Consulting
+        </span>
+
+        <img
+          src="https://assets.cdn.filesafe.space/RHNvDZfyYFL1tmkwkKnq/media/6add2d72d542268bb40ceab7.png"
+          alt="Rebecca Bean Consulting logo"
+        >
+
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================
+     HEADER
+  ===================================================== */
+
+  const header = document.getElementById("nm-header");
+  const toggle = document.getElementById("nm-menu-toggle");
+  const navigation = document.getElementById("nm-navigation");
+
+  if (header && toggle && navigation) {
+
+    let ticking = false;
+
+    function updateHeader() {
+
+      if (ticking) return;
+
+      ticking = true;
+
+      requestAnimationFrame(function () {
+
+        header.classList.toggle(
+          "nm-scrolled",
+          window.scrollY > 40
+        );
+
+        ticking = false;
+
+      });
+    }
+
+    updateHeader();
+
+    window.addEventListener("scroll", updateHeader, {
+      passive: true
+    });
+
+
+    function closeMenu() {
+
+      navigation.classList.remove("nm-open");
+
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+      );
+
+    }
+
+
+    toggle.addEventListener("click", function () {
+
+      const isOpen =
+        toggle.getAttribute("aria-expanded") === "true";
+
+      if (isOpen) {
+
+        closeMenu();
+
+      } else {
+
+        navigation.classList.add("nm-open");
+
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute(
+          "aria-label",
+          "Close navigation menu"
+        );
+
+      }
+
+    });
+
+
+    navigation.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+
+
+    document.addEventListener("keydown", function (event) {
+
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+
+        closeMenu();
+        toggle.focus();
+
+      }
+
+    });
+
+
+    document.addEventListener("click", function (event) {
+
+      if (
+        !header.contains(event.target) &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        closeMenu();
+      }
+
+    });
+
+
+    window.addEventListener("resize", function () {
+
+      if (window.innerWidth > 1050) {
+        closeMenu();
+      }
+
+    });
+
+  }
+
+
+  /* =====================================================
+     AOS
+  ===================================================== */
+
+  if (window.AOS) {
+
+    window.AOS.init({
+      once: false,
+      mirror: true,
+      duration: 1000,
+      easing: "ease-out-cubic",
+      offset: 70
+    });
+
+    window.AOS.refreshHard();
+
+  }
+
+
+  /* =====================================================
+     INDEPENDENT CARD AND FAQ ANIMATIONS
+  ===================================================== */
+
+  function initNickAnimations() {
+
+    const root = document.querySelector("#nm-checkout");
+
+    if (
+      !root ||
+      root.dataset.nmMotionInitialized === "true"
+    ) {
+      return;
+    }
+
+    root.dataset.nmMotionInitialized = "true";
+
+    const selectors = [
+      ".nm-card",
+      ".nm-faq-item"
+    ];
+
+    const elements = new Set();
+
+    selectors.forEach(function (selector) {
+
+      root.querySelectorAll(selector).forEach(function (element) {
+        elements.add(element);
+      });
+
+    });
+
+    elements.forEach(function (element, index) {
+
+      element.classList.add("nm-reveal");
+
+      element.style.transitionDelay =
+        (index % 3) * 100 + "ms";
+
+    });
+
+    root.classList.add("nm-motion-ready");
+
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+
+      elements.forEach(function (element) {
+        element.classList.add("nm-visible");
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("nm-visible");
+
+          } else {
+
+            entry.target.classList.remove("nm-visible");
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -45px 0px"
+      }
+    );
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+
+  }
+
+  initNickAnimations();
+
+
+  /* =====================================================
+     FOOTER YEAR
+  ===================================================== */
+
+  const year = document.querySelector(
+    "#rb-site-footer .rb-footer-year"
+  );
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+})();
+</script>
+
+</body>
+</html>

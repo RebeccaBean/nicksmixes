@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Thank You | Nick's Mixes</title>
+
+  <meta
+    name="description"
+    content="Thank you for contacting Nick's Mixes. Your inquiry has been received."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+
+    :root {
+      --nm-blue: #004AAD;
+      --nm-cyan: #00C6FF;
+      --nm-orange: #FF940E;
+      --nm-gold: #FEB803;
+      --nm-dark: #080D16;
+      --nm-text: #D6E2F0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #080D16;
+      color: #FFFFFF;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    #nm-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 99999;
+      padding: 8px 10px;
+
+      background: rgba(5,10,22,.96);
+      border-bottom: 1px solid rgba(0,198,255,.55);
+
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+
+      box-shadow:
+        0 8px 30px rgba(0,0,0,.55),
+        0 0 18px rgba(0,198,255,.18),
+        inset 0 -1px 12px rgba(0,198,255,.10);
+
+      transition:
+        padding .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+    }
+
+    #nm-header.nm-scrolled {
+      padding: 5px 30px;
+      background: rgba(3,7,16,.98);
+
+      box-shadow:
+        0 8px 28px rgba(0,0,0,.65),
+        0 0 22px rgba(0,198,255,.24);
+    }
+
+    #nm-header .nm-inner {
+      max-width: 1500px;
+      min-height: 76px;
+      margin: auto;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    /* HEADER LOGO */
+
+    #nm-header .nm-brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    #nm-header .nm-logo {
+      display: block;
+      width: clamp(190px,25vw,340px);
+      max-height: 82px;
+      object-fit: contain;
+
+      filter:
+        drop-shadow(0 0 7px rgba(0,198,255,.7))
+        drop-shadow(0 0 12px rgba(255,148,14,.3));
+
+      animation: nm-logo-sweep 4s ease-in-out infinite;
+      transition: transform .35s ease;
+    }
+
+    #nm-header .nm-brand:hover .nm-logo {
+      transform: scale(1.025);
+    }
+
+    @keyframes nm-logo-sweep {
+      0%, 100% {
+        opacity: .72;
+        filter:
+          drop-shadow(0 0 3px rgba(0,198,255,.35))
+          drop-shadow(0 0 5px rgba(255,148,14,.15));
+      }
+
+      50% {
+        opacity: 1;
+        filter:
+          drop-shadow(0 0 13px rgba(0,198,255,1))
+          drop-shadow(0 0 20px rgba(255,148,14,.75))
+          drop-shadow(0 0 28px rgba(0,198,255,.5));
+      }
+    }
+
+    /* NAVIGATION */
+
+    #nm-header .nm-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(10px,1.5vw,25px);
+    }
+
+    #nm-header .nm-nav a {
+      position: relative;
+      display: inline-block;
+      padding: 12px 3px;
+
+      color: #FFFFFF;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(13px,1vw,16px);
+      font-weight: 700;
+
+      text-decoration: none;
+      white-space: nowrap;
+
+      transition:
+        color .3s ease,
+        text-shadow .3s ease;
+    }
+
+    #nm-header .nm-nav a:not(.nm-cta)::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+
+      width: 0;
+      height: 2px;
+
+      background: linear-gradient(
+        90deg,
+        var(--nm-cyan),
+        var(--nm-blue),
+        var(--nm-orange)
+      );
+
+      box-shadow: 0 0 10px #00C6FF;
+
+      transition:
+        width .3s ease,
+        left .3s ease;
+    }
+
+    #nm-header .nm-nav a:not(.nm-cta):hover {
+      color: var(--nm-cyan);
+      text-shadow: 0 0 12px rgba(0,198,255,.8);
+    }
+
+    #nm-header .nm-nav a:not(.nm-cta):hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* HEADER CTA */
+
+    #nm-header .nm-nav .nm-cta {
+      padding: 13px 22px;
+      color: #07111D;
+
+      background: linear-gradient(
+        110deg,
+        var(--nm-cyan),
+        #45D8FF 45%,
+        var(--nm-gold)
+      );
+
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 7px;
+      font-weight: 800;
+
+      box-shadow:
+        0 0 10px rgba(0,198,255,.65),
+        0 0 22px rgba(0,198,255,.3),
+        inset 0 1px 3px rgba(255,255,255,.8);
+
+      transition: all .3s ease;
+    }
+
+    #nm-header .nm-nav .nm-cta:hover {
+      color: #000;
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 0 17px rgba(0,198,255,.95),
+        0 0 30px rgba(255,148,14,.6);
+    }
+
+    /* MOBILE MENU */
+
+    #nm-header .nm-toggle {
+      display: none;
+      width: 48px;
+      height: 46px;
+      padding: 8px;
+
+      border: 1px solid rgba(0,198,255,.7);
+      border-radius: 7px;
+
+      background: rgba(0,198,255,.08);
+      cursor: pointer;
+      flex-shrink: 0;
+
+      box-shadow: 0 0 14px rgba(0,198,255,.2);
+    }
+
+    #nm-header .nm-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      margin: 6px auto;
+
+      border-radius: 5px;
+      background: #00C6FF;
+      box-shadow: 0 0 8px #00C6FF;
+
+      transition: all .3s ease;
+    }
+
+    #nm-header .nm-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    #nm-header .nm-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #nm-header .nm-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    @keyframes nm-menu-in {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================
+       THANK YOU SECTION
+    ===================================================== */
+
+    #nm-thank-you {
+      position: relative;
+      width: 100%;
+      min-height: 90vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+      padding: 45px 20px;
+
+      background:
+        radial-gradient(
+          ellipse at 15% 20%,
+          rgba(0,198,255,.16),
+          transparent 40%
+        ),
+        radial-gradient(
+          ellipse at 85% 80%,
+          rgba(255,148,14,.10),
+          transparent 35%
+        ),
+        linear-gradient(
+          135deg,
+          #080D16 0%,
+          #041426 55%,
+          #080D16 100%
+        );
+
+      font-family: "Poppins", "Open Sans", sans-serif;
+      color: #FFFFFF;
+    }
+
+    /* ANIMATED RINGS */
+
+    #nm-thank-you .nm-glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+
+      border: 1px solid rgba(0,198,255,.22);
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 35px rgba(0,198,255,.10),
+        inset 0 0 35px rgba(0,198,255,.08);
+
+      animation: nmGlowPulse 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    #nm-thank-you .nm-glow-two {
+      width: 520px;
+      height: 520px;
+
+      border-color: rgba(255,148,14,.12);
+      animation-delay: 1.5s;
+    }
+
+    /* CONTENT CARD */
+
+    #nm-thank-you .nm-content {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+
+      padding: 38px 28px;
+
+      border: 1px solid rgba(0,198,255,.25);
+      border-radius: 22px;
+
+      background: rgba(8,13,22,.78);
+      backdrop-filter: blur(12px);
+
+      box-shadow:
+        0 0 35px rgba(0,198,255,.12),
+        0 20px 60px rgba(0,0,0,.35);
+
+      opacity: 0;
+      transform: translateY(35px);
+
+      transition:
+        opacity .8s ease,
+        transform .8s ease;
+    }
+
+    #nm-thank-you .nm-content.nm-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* CONTENT LOGO */
+
+    #nm-thank-you .nm-logo {
+      display: inline-block;
+      margin-bottom: 26px;
+    }
+
+    #nm-thank-you .nm-logo img {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      margin: 0 auto;
+
+      filter: drop-shadow(0 0 12px rgba(0,198,255,.25));
+
+      transition:
+        transform .3s ease,
+        filter .3s ease;
+    }
+
+    #nm-thank-you .nm-logo:hover img {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 18px rgba(0,198,255,.45));
+    }
+
+    /* MUSIC ICON */
+
+    #nm-thank-you .nm-note-icon {
+      width: 66px;
+      height: 66px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin: 0 auto 20px;
+      border-radius: 50%;
+
+      border: 1px solid rgba(0,198,255,.5);
+
+      background: linear-gradient(
+        145deg,
+        rgba(0,74,173,.35),
+        rgba(0,198,255,.10)
+      );
+
+      box-shadow: 0 0 25px rgba(0,198,255,.2);
+
+      color: var(--nm-cyan);
+      font-size: 30px;
+
+      animation: nmIconPulse 3s ease-in-out infinite;
+    }
+
+    /* HEADING */
+
+    #nm-thank-you h1 {
+      margin: 0 0 18px;
+
+      font-size: clamp(30px,5vw,48px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -1px;
+
+      color: #FFFFFF;
+    }
+
+    #nm-thank-you h1 span {
+      background: linear-gradient(
+        90deg,
+        #00C6FF,
+        #FFFFFF,
+        #FF940E
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* MESSAGE */
+
+    #nm-thank-you .nm-message {
+      max-width: 570px;
+      margin: 0 auto 28px;
+
+      color: var(--nm-text);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    #nm-thank-you .nm-message strong {
+      color: #FFFFFF;
+    }
+
+    /* BUTTONS */
+
+    #nm-thank-you .nm-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    #nm-thank-you .nm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      min-width: 190px;
+      padding: 15px 24px;
+
+      border-radius: 9px;
+      text-decoration: none;
+
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .3px;
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    #nm-thank-you .nm-btn-primary {
+      color: #FFFFFF;
+
+      background: linear-gradient(
+        100deg,
+        #004AAD,
+        #00A9E8
+      );
+
+      box-shadow: 0 0 20px rgba(0,198,255,.25);
+      border: 1px solid rgba(0,198,255,.45);
+    }
+
+    #nm-thank-you .nm-btn-secondary {
+      color: #FFFFFF;
+      background: rgba(255,148,14,.08);
+      border: 1px solid rgba(255,148,14,.65);
+    }
+
+    #nm-thank-you .nm-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    #nm-thank-you .nm-btn-primary:hover {
+      box-shadow: 0 0 30px rgba(0,198,255,.45);
+    }
+
+    #nm-thank-you .nm-btn-secondary:hover {
+      box-shadow: 0 0 25px rgba(255,148,14,.22);
+    }
+
+    #nm-thank-you .nm-footer-note {
+      margin: 28px 0 0;
+
+      color: rgba(214,226,240,.65);
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes nmGlowPulse {
+      0%, 100% {
+        transform: scale(.96);
+        opacity: .55;
+      }
+
+      50% {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+    }
+
+    @keyframes nmIconPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(0,198,255,.15);
+      }
+
+      50% {
+        box-shadow: 0 0 32px rgba(0,198,255,.35);
+      }
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    #rb-site-footer {
+      width: 100%;
+      background: #0A192B;
+      color: #FFFFFF;
+      font-family: inherit;
+    }
+
+    #rb-site-footer .rb-footer-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px 25px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #rb-site-footer .rb-footer-logo {
+      display: block;
+      line-height: 0;
+
+      animation: rb-footer-logo-glow 4s ease-in-out infinite;
+      transition: transform .3s ease;
+    }
+
+    #rb-site-footer .rb-footer-logo:hover {
+      transform: scale(1.04);
+    }
+
+    #rb-site-footer .rb-footer-logo img {
+      display: block;
+      width: 190px;
+      max-width: 65vw;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @keyframes rb-footer-logo-glow {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 5px rgba(0,198,255,.25))
+          drop-shadow(0 0 10px rgba(0,74,173,.2));
+      }
+
+      50% {
+        filter:
+          drop-shadow(0 0 10px rgba(0,198,255,.65))
+          drop-shadow(0 0 20px rgba(0,74,173,.45))
+          drop-shadow(0 0 25px rgba(255,148,14,.18));
+      }
+    }
+
+    #rb-site-footer .rb-footer-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    #rb-site-footer .rb-footer-nav a {
+      color: #D6E2F0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .3px;
+      transition: color .25s ease;
+    }
+
+    #rb-site-footer .rb-footer-nav a:hover {
+      color: #00C6FF;
+    }
+
+    #rb-site-footer .rb-footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    #rb-site-footer .rb-footer-copyright {
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    #rb-site-footer .rb-footer-built {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+    }
+
+    #rb-site-footer .rb-footer-built a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      color: #D6E2F0;
+      text-decoration: none;
+      transition: opacity .25s ease;
+    }
+
+    #rb-site-footer .rb-footer-built a:hover {
+      opacity: .8;
+    }
+
+    #rb-site-footer .rb-footer-built img {
+      display: block;
+      width: 115px;
+      max-height: 36px;
+      object-fit: contain;
+    }
+
+    #rb-site-footer .rb-footer-built-name {
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 1050px) {
+
+      #nm-header {
+        padding: 8px 20px;
+      }
+
+      #nm-header .nm-inner {
+        min-height: 64px;
+      }
+
+      #nm-header .nm-toggle {
+        display: block;
+      }
+
+      #nm-header .nm-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        padding: 15px 22px 22px;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+
+        background: rgba(3,7,16,.98);
+
+        border-top: 1px solid rgba(0,198,255,.4);
+        border-bottom: 1px solid rgba(255,148,14,.5);
+
+        box-shadow:
+          0 12px 25px rgba(0,0,0,.65),
+          0 0 22px rgba(0,198,255,.15);
+      }
+
+      #nm-header .nm-nav.nm-open {
+        display: flex;
+        animation: nm-menu-in .25s ease both;
+      }
+
+      #nm-header .nm-nav a {
+        display: block;
+        width: 100%;
+        padding: 13px 12px;
+        font-size: 16px;
+
+        border-bottom: 1px solid rgba(255,255,255,.09);
+      }
+
+      #nm-header .nm-nav a:last-child {
+        margin-top: 10px;
+        text-align: center;
+        border-bottom: none;
+      }
+
+      #nm-header .nm-nav .nm-cta {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      #nm-thank-you {
+        min-height: 80vh;
+        padding: 28px 14px;
+      }
+
+      #nm-thank-you .nm-content {
+        padding: 30px 18px;
+        border-radius: 16px;
+      }
+
+      #nm-thank-you .nm-logo img {
+        max-width: 210px;
+      }
+
+      #nm-thank-you .nm-message {
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      #nm-thank-you .nm-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #nm-thank-you .nm-btn {
+        width: 100%;
+      }
+
+      #nm-thank-you .nm-glow {
+        width: 260px;
+        height: 260px;
+      }
+
+      #nm-thank-you .nm-glow-two {
+        width: 340px;
+        height: 340px;
+      }
+
+      #rb-site-footer .rb-footer-main {
+        padding: 25px 15px 20px;
+        gap: 17px;
+      }
+
+      #rb-site-footer .rb-footer-logo img {
+        width: 165px;
+      }
+
+      #rb-site-footer .rb-footer-nav {
+        gap: 13px 22px;
+      }
+
+      #rb-site-footer .rb-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        padding: 13px 15px;
+        gap: 10px;
+      }
+
+      #rb-site-footer .rb-footer-built {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      #nm-header {
+        padding: 8px 13px;
+      }
+
+      #nm-header.nm-scrolled {
+        padding: 6px 13px;
+      }
+
+      #nm-header .nm-inner {
+        min-height: 54px;
+        gap: 10px;
+      }
+
+      #nm-header .nm-logo {
+        width: clamp(155px,58vw,220px);
+        max-height: 58px;
+      }
+
+      #nm-header .nm-toggle {
+        width: 43px;
+        height: 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #nm-header *,
+      #nm-header *::before,
+      #nm-header *::after,
+      #nm-thank-you *,
+      #nm-thank-you *::before,
+      #nm-thank-you *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      #nm-thank-you .nm-content {
+        opacity: 1;
+        transform: none;
+      }
+
+      #rb-site-footer .rb-footer-logo {
+        animation: none;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header id="nm-header">
+
+  <div class="nm-inner">
+
+    <a
+      class="nm-brand"
+      href="index.html"
+      aria-label="Nick's Mixes Home"
+    >
+      <img
+        class="nm-logo"
+        src="https://assets.cdn.filesafe.space/RHNvDZfyYFL1tmkwkKnq/media/6ae56127ce53a65ab2b8ef1e.png"
+        alt="Nick's Mixes"
+        width="340"
+        height="90"
+      >
+    </a>
+
+    <button
+      class="nm-toggle"
+      id="nm-menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="nm-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="nm-nav"
+      id="nm-navigation"
+      aria-label="Main navigation"
+    >
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="about.html">About Nick</a>
+
+      <a href="contact.html" class="nm-cta">
+        Let's Talk Music
+      </a>
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<!-- =====================================================
+     THANK YOU
+===================================================== -->
+
+<section id="nm-thank-you">
+
+  <div class="nm-glow" aria-hidden="true"></div>
+  <div class="nm-glow nm-glow-two" aria-hidden="true"></div>
+
+  <div class="nm-content">
+
+    <a
+      class="nm-logo"
+      href="index.html"
+      aria-label="Nick's Mixes Home"
+    >
+      <img
+        src="https://assets.cdn.filesafe.space/RHNvDZfyYFL1tmkwkKnq/media/6ae56127ce53a65ab2b8ef1e.png"
+        alt="Nick's Mixes"
+      >
+    </a>
+
+    <div class="nm-note-icon" aria-hidden="true">
+      ♫
+    </div>
+
+    <h1>
+      Your Message Is<br>
+      <span>On Its Way!</span>
+    </h1>
+
+    <p class="nm-message">
+      Thank you for reaching out to Nick's Mixes!
+      Your inquiry has been received. Nick will review your
+      project details and be in touch soon.
+
+      <br><br>
+
+      <strong>
+        We look forward to helping your performance shine.
+      </strong>
+    </p>
+
+    <div class="nm-actions">
+
+      <a
+        class="nm-btn nm-btn-primary"
+        href="https://api.leadconnectorhq.com/widget/booking/xotucTCtjrammOkdR1b1"
+        target="_blank"
+        rel="noopener"
+      >
+        Book a Call
+        <span>→</span>
+      </a>
+
+      <a
+        class="nm-btn nm-btn-secondary"
+        href="index.html"
+      >
+        Return Home
+        <span>♫</span>
+      </a>
+
+    </div>
+
+    <p class="nm-footer-note">
+      Custom Dance Music • Performance-Ready Sound
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer id="rb-site-footer">
+
+  <div class="rb-footer-main">
+
+    <a
+      href="index.html"
+      class="rb-footer-logo"
+      aria-label="Nick's Mixes Home"
+    >
+      <img
+        src="https://assets.cdn.filesafe.space/RHNvDZfyYFL1tmkwkKnq/media/6ae56127ce53a65ab2b8ef1e.png"
+        alt="Nick's Mixes"
+      >
+    </a>
+
+    <nav
+      class="rb-footer-nav"
+      aria-label="Footer navigation"
+    >
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="packages.html">Packages</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+
+  </div>
+
+  <div class="rb-footer-bottom">
+
+    <div class="rb-footer-copyright">
+      © <span class="rb-footer-year"></span>
+      Nick's Mixes. All rights reserved.
+    </div>
+
+    <div class="rb-footer-built">
+
+      <span>Website built by</span>
+
+      <a
+        href="https://beansdreams.org/"
+        target="_blank"
+        rel="noopener"
+        aria-label="Rebecca Bean Consulting"
+      >
+        <span class="rb-footer-built-name">
+          Rebecca Bean Consulting
+        </span>
+
+        <img
+          src="https://assets.cdn.filesafe.space/RHNvDZfyYFL1tmkwkKnq/media/6add2d72d542268bb40ceab7.png"
+          alt="Rebecca Bean Consulting logo"
+        >
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+(function () {
+  "use strict";
+
+  /* HEADER */
+
+  const header = document.getElementById("nm-header");
+  const toggle = document.getElementById("nm-menu-toggle");
+  const navigation = document.getElementById("nm-navigation");
+
+  if (header && toggle && navigation) {
+
+    let ticking = false;
+
+    function updateHeader() {
+      if (ticking) return;
+
+      ticking = true;
+
+      requestAnimationFrame(function () {
+        header.classList.toggle(
+          "nm-scrolled",
+          window.scrollY > 40
+        );
+
+        ticking = false;
+      });
+    }
+
+    updateHeader();
+
+    window.addEventListener("scroll", updateHeader, {
+      passive: true
+    });
+
+    function closeMenu() {
+      navigation.classList.remove("nm-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation menu");
+    }
+
+    toggle.addEventListener("click", function () {
+      const isOpen =
+        toggle.getAttribute("aria-expanded") === "true";
+
+      if (isOpen) {
+        closeMenu();
+      } else {
+        navigation.classList.add("nm-open");
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "Close navigation menu");
+      }
+    });
+
+    navigation.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        !header.contains(event.target) &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1050) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* THANK YOU ENTRANCE */
+
+  const section = document.getElementById("nm-thank-you");
+
+  if (section) {
+    const content = section.querySelector(".nm-content");
+
+    if (
+      "IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            content.classList.add("nm-visible");
+          } else {
+            content.classList.remove("nm-visible");
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+
+      observer.observe(section);
+    } else {
+      content.classList.add("nm-visible");
+    }
+  }
+
+  /* FOOTER YEAR */
+
+  const year = document.querySelector(
+    "#rb-site-footer .rb-footer-year"
+  );
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+})();
+</script>
+
+</body>
+</html>
